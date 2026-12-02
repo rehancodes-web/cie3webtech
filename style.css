@@ -73,15 +73,24 @@ h2 {
 }
 
 /* ---------- Home page carousel ---------- */
+/* the photos are tall (portrait), so "contain" shows the whole dog
+   and the dark background fills the empty space at the sides */
 .carousel-item img {
-    height: 350px;
-    object-fit: cover;
+    height: 450px;
+    object-fit: contain;
+    background-color: #3b2a1e;
     border-radius: 10px;
 }
 
 .carousel-caption {
     background-color: rgba(0, 0, 0, 0.5);
     border-radius: 10px;
+    bottom: 30px;
+    padding: 5px;
+}
+
+.carousel-caption p {
+    margin-bottom: 0;
 }
 
 /* ---------- Tables ---------- */
@@ -146,8 +155,9 @@ h2 {
 }
 
 .dog-card img {
-    height: 200px;
-    object-fit: cover;
+    height: 320px;
+    object-fit: contain;
+    background-color: #3b2a1e;
 }
 
 .dog-card h5 {
@@ -184,8 +194,9 @@ textarea:focus {
 
 /* ---------- Saved reports ---------- */
 .report-card img {
-    height: 180px;
-    object-fit: cover;
+    height: 240px;
+    object-fit: contain;
+    background-color: #3b2a1e;
 }
 
 /* ---------- About page ---------- */
@@ -216,6 +227,42 @@ dt {
     }
 
     .carousel-item img {
-        height: 220px;
+        height: 300px;
     }
+}
+
+/* ---------- Reports page ---------- */
+.summary-box {
+    background-color: #fff8dc;
+    border: 2px solid #8b4513;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.summary-number {
+    font-size: 36px;
+    font-weight: bold;
+    color: #8b4513;
+    margin: 0;
+}
+
+.open-box {
+    border-color: #dc3545;
+}
+
+.progress-box {
+    border-color: #0d6efd;
+}
+
+.resolved-box {
+    border-color: #198754;
+}
+
+.report-table th {
+    background-color: #ffa500;
+}
+
+.report-video {
+    height: 240px;
+    background-color: #000000;
 }

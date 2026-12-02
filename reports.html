@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="All reports about campus dogs, for the campus authorities and volunteers.">
+    <title>Campus Paws - Reports</title>
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+
+    <header class="site-header">
+        <img src="images/logo.jpg" alt="Campus Paws logo" class="logo">
+        <h1>Campus Paws</h1>
+        <p>Helping the animals of our campus</p>
+    </header>
+
+    <nav class="navbar navbar-expand-md my-navbar" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">&#128062; Campus Paws</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dogs.html">Our Dogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="report.html">Report a Problem</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="reports.html">Reports</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container main-box">
+
+        <h2>Reports</h2>
+        <p class="lead">
+            Every problem reported by students and staff comes here. The campus security office,
+            the Animal Care Club and volunteers use this page to see what is happening, who is
+            handling it and which cases are solved.
+        </p>
+
+        <!-- Summary boxes: Bootstrap grid, 2 per row on phones and 4 on bigger screens -->
+        <div class="row g-3 mb-3 text-center">
+            <div class="col-6 col-md-3">
+                <div class="summary-box">
+                    <p class="summary-number" id="totalCount">0</p>
+                    <p class="mb-0">Total Reports</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="summary-box open-box">
+                    <p class="summary-number" id="openCount">0</p>
+                    <p class="mb-0">Open</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="summary-box progress-box">
+                    <p class="summary-number" id="progressCount">0</p>
+                    <p class="mb-0">In Progress</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="summary-box resolved-box">
+                    <p class="summary-number" id="resolvedCount">0</p>
+                    <p class="mb-0">Resolved</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-box">
+            <div class="row g-2">
+                <div class="col-12 col-md-6">
+                    <label for="statusSelect" class="form-label">Status:</label>
+                    <select id="statusSelect" class="form-select">
+                        <option value="All">All</option>
+                        <option value="Open">Open</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label for="urgencySelect" class="form-label">Urgency:</label>
+                    <select id="urgencySelect" class="form-select">
+                        <option value="All">All</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick table of all reports -->
+        <section>
+            <h2>All Reports at a Glance</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Report No.</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Dog</th>
+                            <th scope="col">Location</th>
+                            <th scope="col">Problem</th>
+                            <th scope="col">Urgency</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportTableBody"></tbody>
+                </table>
+            </div>
+            <p id="showingText"></p>
+        </section>
+
+        <!-- Full details of each report -->
+        <section>
+            <h2>Report Details</h2>
+            <div id="detailList" class="row g-3"></div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p class="mb-0">&copy; 2026 Campus Paws | Made with &hearts; by students of RV University</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js?v=6"></script>
+</body>
+</html>
