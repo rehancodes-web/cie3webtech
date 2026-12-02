@@ -1,6 +1,6 @@
 // =============================================
 //  Campus Paws - script.js
-//  One JavaScript file for all four pages.
+//  One JavaScript file for all five pages.
 //  Each part first checks if its element is on
 //  the page, so the same file works everywhere.
 // =============================================
