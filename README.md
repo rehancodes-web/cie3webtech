@@ -16,7 +16,7 @@ The SEE documents are in the `docs` folder:
 - `Campus Paws - Project Report.docx` / `.pdf`
 - `Campus Paws - Presentation.pptx` / `.pdf`
 - `Campus Paws - SEE Write-up.docx` / `.pdf`
-- `Campus Paws - Viva Notes.html` (open in a browser: every page explained with screenshots, plus practice viva questions)
+- `Campus Paws - Viva Notes.pdf` (every page explained with screenshots, plus practice viva questions)
 
 ## Team
 Rehan Nadaf (RVUN26CSE205), Hrishikesh (RVUN26CSE190), Stuti Honnapurmath (RVUN26CSE206), Sai Snigdha (RVUN26CSE176)
