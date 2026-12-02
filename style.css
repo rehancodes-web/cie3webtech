@@ -13,10 +13,14 @@ body {
 
 /* ---------- Header ---------- */
 .site-header {
-    background-color: #8b4513;
+    background-color: #e9a628;
+    background-image: url("images/banner.jpg");
+    background-size: cover;
+    background-position: center;
     color: white;
     text-align: center;
     padding: 20px;
+    text-shadow: 2px 2px 4px rgba(90, 45, 10, 0.7);
 }
 
 .site-header h1 {
