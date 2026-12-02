@@ -6,9 +6,15 @@
 
 /* ---------- Whole page ---------- */
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Nunito", Arial, Helvetica, sans-serif;
     background-color: #fdf5e6;
     color: #333333;
+    line-height: 1.6;
+}
+
+/* headings use a rounder, friendlier font */
+h1, h2, h3, h4, h5 {
+    font-family: "Fredoka", "Comic Sans MS", cursive, sans-serif;
 }
 
 /* ---------- Header ---------- */
@@ -25,8 +31,9 @@ body {
 
 .site-header h1 {
     margin: 0;
-    font-family: "Comic Sans MS", cursive, sans-serif;
-    font-size: 40px;
+    font-size: 44px;
+    font-weight: 600;
+    letter-spacing: 2px;
 }
 
 .site-header p {
@@ -71,9 +78,54 @@ body {
 
 h2 {
     color: #8b4513;
+    font-weight: 600;
+    letter-spacing: 1px;
     border-bottom: 2px dashed #ffa500;
     padding-bottom: 5px;
-    margin-top: 15px;
+    margin-top: 25px;
+}
+
+/* a small paw before every heading (::before adds content that is not in the HTML) */
+h2::before {
+    content: "🐾 ";
+    font-size: 0.8em;
+}
+
+/* intro paragraph: a soft box with an orange line on the left */
+.lead {
+    background-color: #fff8e7;
+    border-left: 6px solid #ffa500;
+    border-radius: 0 10px 10px 0;
+    padding: 15px 20px;
+    line-height: 1.8;
+}
+
+/* big first letter, like a story book */
+.lead::first-letter {
+    font-family: "Fredoka", "Comic Sans MS", cursive, sans-serif;
+    font-size: 2.6em;
+    font-weight: 600;
+    color: #d2691e;
+    float: left;
+    line-height: 1;
+    margin-right: 8px;
+}
+
+/* important words stand out in our brown colour */
+.main-box strong,
+.main-box mark {
+    color: #8b4513;
+}
+
+.main-box mark {
+    background-color: #ffe4a8;
+    border-radius: 4px;
+    padding: 0 4px;
+}
+
+/* list items get a little more space */
+.main-box li {
+    margin-bottom: 6px;
 }
 
 /* ---------- Home page carousel ---------- */
@@ -221,6 +273,13 @@ dt {
 }
 
 /* ---------- Small screens (phones) ---------- */
+/* phones and small tablets: narrower banner with the paws in the corners */
+@media (max-width: 768px) {
+    .site-header {
+        background-image: url("images/banner-mobile.jpg");
+    }
+}
+
 @media (max-width: 600px) {
     .site-header h1 {
         font-size: 28px;
