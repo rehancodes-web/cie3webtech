@@ -249,6 +249,89 @@ dt {
     color: #8b4513;
 }
 
+/* goal boxes */
+.goal-box {
+    background-color: #fff8e7;
+    border: 2px solid #ffa500;
+    border-radius: 15px;
+    padding: 20px;
+    height: 100%;
+}
+
+.goal-box:hover {
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.25);
+}
+
+.goal-icon {
+    font-size: 40px;
+}
+
+.goal-box h3 {
+    font-size: 20px;
+    color: #8b4513;
+}
+
+.goal-box p {
+    margin-bottom: 0;
+}
+
+/* technologies: each dt + dd pair looks like a small card */
+/* flexbox puts dt on top of dd and lets dd fill the rest, so all cards are the same height */
+.tech-list div {
+    display: flex;
+    flex-direction: column;
+}
+
+.tech-list dt {
+    font-family: "Fredoka", "Comic Sans MS", cursive, sans-serif;
+    font-size: 20px;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 10px 10px 0 0;
+}
+
+.tech-list dd {
+    background-color: white;
+    border: 2px solid #eeeeee;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 12px 15px;
+    margin: 0;
+    flex-grow: 1;
+}
+
+/* one colour for each technology */
+.html-tech { background-color: #e34c26; }
+.css-tech  { background-color: #264de4; }
+.bs-tech   { background-color: #7952b3; }
+.js-tech   { background-color: #d4a017; }
+
+/* team table: rounded, striped rows and a hover colour */
+.team-table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.team-table tbody tr:nth-child(even) {
+    background-color: #fff8e7;
+}
+
+.team-table tbody tr:hover {
+    background-color: #ffe4a8;
+}
+
+.team-table td:first-child {
+    font-weight: bold;
+    color: #8b4513;
+    letter-spacing: 1px;
+}
+
+.guide-text {
+    text-align: center;
+    margin-top: 15px;
+    font-style: italic;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
     background-color: #333333;
