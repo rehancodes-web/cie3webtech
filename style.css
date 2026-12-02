@@ -138,6 +138,85 @@ h2::before {
     margin-bottom: 0;
 }
 
+#dogSlides {
+    border-radius: 15px;
+    overflow: hidden;
+    border: 3px solid #ffa500;
+}
+
+/* ---------- Home page: feature boxes ---------- */
+.feature-list {
+    list-style: none;
+    padding: 0;
+}
+
+/* each li holds one box; the li is the Bootstrap column */
+.feature-box {
+    background-color: #fff8e7;
+    border-top: 5px solid #ffa500;
+    border-radius: 15px;
+    padding: 20px 15px;
+    text-align: center;
+    height: 100%;
+}
+
+.feature-box:hover {
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.25);
+}
+
+.feature-icon {
+    display: block;
+    font-size: 42px;
+}
+
+.feature-box strong {
+    display: block;
+    font-family: "Fredoka", "Comic Sans MS", cursive, sans-serif;
+    font-size: 19px;
+    color: #8b4513;
+    margin: 5px 0;
+}
+
+/* ---------- Home page: stats table ---------- */
+/* two classes together beat the single .my-table rule further down */
+.my-table.stats-table {
+    width: 100%;
+}
+
+.stats-table td {
+    font-family: "Fredoka", "Comic Sans MS", cursive, sans-serif;
+    font-size: 44px;
+}
+
+/* a different colour for each number */
+.stats-table td:nth-child(1) { background-color: #fff3d6; color: #8b4513; }
+.stats-table td:nth-child(2) { background-color: #e3ecff; color: #264de4; }
+.stats-table td:nth-child(3) { background-color: #ffe1e1; color: #c0392b; }
+
+/* ---------- Home page: call to action ---------- */
+.cta-box {
+    background-color: #ffa500;
+    background-image: url("images/banner-mobile.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 30px;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(90, 45, 10, 0.7);
+}
+
+.cta-box h3 {
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.cta-box .btn {
+    margin: 5px;
+    text-shadow: none;
+}
+
 /* ---------- Tables ---------- */
 .my-table {
     border-collapse: collapse;

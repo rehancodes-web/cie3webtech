@@ -11,7 +11,7 @@
     <!-- Our own CSS -->
     <!-- Google Fonts (Module 2: web fonts) -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -98,23 +98,48 @@
 
         <section>
             <h2>What can you do here?</h2>
-            <ul>
-                <li>See all the dogs that live in the campus with their location, gender and status.</li>
-                <li>Upload a photo if you see a dog that is <mark>injured, sick or in trouble</mark>.</li>
-                <li>Write what the problem is so that volunteers can help.</li>
-                <li>Follow every report on the <a href="reports.html">Reports</a> page and see who is handling it.</li>
+            <!-- still an unordered list; Bootstrap row/col turns each li into a box -->
+            <ul class="row g-3 feature-list">
+                <li class="col-12 col-md-6 col-lg-3">
+                    <div class="feature-box">
+                        <span class="feature-icon">&#128021;</span>
+                        <strong>Meet the dogs</strong>
+                        See all the dogs that live in the campus with their location, gender and status.
+                    </div>
+                </li>
+                <li class="col-12 col-md-6 col-lg-3">
+                    <div class="feature-box">
+                        <span class="feature-icon">&#128248;</span>
+                        <strong>Snap a photo</strong>
+                        Upload a photo if you see a dog that is <mark>injured, sick or in trouble</mark>.
+                    </div>
+                </li>
+                <li class="col-12 col-md-6 col-lg-3">
+                    <div class="feature-box">
+                        <span class="feature-icon">&#9997;&#65039;</span>
+                        <strong>Tell us what's wrong</strong>
+                        Write what the problem is so that volunteers can help.
+                    </div>
+                </li>
+                <li class="col-12 col-md-6 col-lg-3">
+                    <div class="feature-box">
+                        <span class="feature-icon">&#128203;</span>
+                        <strong>Follow the case</strong>
+                        Follow every report on the <a href="reports.html">Reports</a> page and see who is handling it.
+                    </div>
+                </li>
             </ul>
         </section>
 
         <section>
             <h2>Quick Stats</h2>
-            <table class="my-table">
+            <table class="my-table stats-table">
                 <caption>Updated every time you open this page</caption>
                 <thead>
                     <tr>
-                        <th>Dogs Listed</th>
-                        <th>Reports Submitted</th>
-                        <th>Dogs Needing Care</th>
+                        <th>&#128062; Dogs Listed</th>
+                        <th>&#128221; Reports Submitted</th>
+                        <th>&#10084;&#65039; Dogs Needing Care</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -127,10 +152,13 @@
             </table>
         </section>
 
-        <div class="text-center mt-4">
+        <!-- call to action -->
+        <section class="cta-box">
+            <h3>Saw a dog that needs help?</h3>
+            <p>It only takes a minute. Your report goes straight to the people who can help.</p>
             <a href="report.html" class="btn btn-paw btn-lg">Report a Problem Now</a>
-            <a href="dogs.html" class="btn btn-outline-secondary btn-lg">See All Dogs</a>
-        </div>
+            <a href="dogs.html" class="btn btn-light btn-lg">See All Dogs</a>
+        </section>
 
     </main>
 
