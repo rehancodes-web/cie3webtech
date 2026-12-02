@@ -1,60 +1,85 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="All the dogs that live on our campus.">
     <title>Campus Paws - Our Dogs</title>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
-    <div class="header">
+    <header class="site-header">
         <img src="images/logo.jpg" alt="Campus Paws logo" class="logo">
         <h1>Campus Paws</h1>
         <p>Helping the animals of our campus</p>
-    </div>
+    </header>
 
-    <div class="navbar">
-        <a href="index.html">Home</a>
-        <a href="dogs.html" class="active">Our Dogs</a>
-        <a href="report.html">Report a Problem</a>
-        <a href="about.html">About Us</a>
-    </div>
+    <nav class="navbar navbar-expand-md my-navbar" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">&#128062; Campus Paws</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="dogs.html">Our Dogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="report.html">Report a Problem</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-    <div class="container">
+    <main class="container main-box">
 
         <h2>Our Campus Dogs</h2>
-        <p>These are the dogs that live around our campus. Say hi if you see them!</p>
+        <p>These are the dogs that live around our campus. Say hi if you see them!
+           A dog is marked <span class="badge bg-danger">Needs Care</span> when someone has reported a problem about it.</p>
 
-        <!-- Search and filter -->
+        <!-- Filters: Bootstrap grid, one column on phones and three on bigger screens -->
         <div class="filter-box">
-            <label for="searchBox">Search:</label>
-            <input type="text" id="searchBox" placeholder="Type a location...">
-
-            <label for="locationFilter">Location:</label>
-            <select id="locationFilter">
-                <option value="All">All</option>
-            </select>
-
-            <label for="genderFilter">Gender:</label>
-            <select id="genderFilter">
-                <option value="All">All</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-            </select>
+            <div class="row g-2">
+                <div class="col-12 col-md-4">
+                    <label for="locationFilter" class="form-label">Location:</label>
+                    <select id="locationFilter" class="form-select">
+                        <option value="All">All</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label for="genderFilter" class="form-label">Gender:</label>
+                    <select id="genderFilter" class="form-select">
+                        <option value="All">All</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label for="statusFilter" class="form-label">Status:</label>
+                    <select id="statusFilter" class="form-select">
+                        <option value="All">All</option>
+                        <option value="Healthy">Healthy</option>
+                        <option value="Needs Care">Needs Care</option>
+                    </select>
+                </div>
+            </div>
         </div>
 
         <p id="resultText"></p>
 
-        <!-- Dog cards will be added here by JavaScript -->
-        <div id="dogList" class="dog-list"></div>
+        <!-- Dog cards are added here by JavaScript -->
+        <div id="dogList" class="row g-3"></div>
 
-    </div>
+    </main>
 
-    <div class="footer">
-        <p>&copy; 2026 Campus Paws | Made with &hearts; by students</p>
-    </div>
+    <footer class="site-footer">
+        <p class="mb-0">&copy; 2026 Campus Paws | Made with &hearts; by students of RV University</p>
+    </footer>
 
-    <script src="script.js?v=4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js?v=5"></script>
 </body>
 </html>

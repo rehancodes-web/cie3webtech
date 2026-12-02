@@ -1,68 +1,142 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Campus Paws - see the dogs on our campus and report a dog that needs help.">
     <title>Campus Paws - Home</title>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="icon" href="images/logo.jpg">
+    <!-- Bootstrap CSS (Module 5) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <!-- Our own CSS -->
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
     <!-- Header -->
-    <div class="header">
+    <header class="site-header">
         <img src="images/logo.jpg" alt="Campus Paws logo" class="logo">
         <h1>Campus Paws</h1>
         <p>Helping the animals of our campus</p>
-    </div>
+    </header>
 
-    <!-- Navigation bar -->
-    <div class="navbar">
-        <a href="index.html" class="active">Home</a>
-        <a href="dogs.html">Our Dogs</a>
-        <a href="report.html">Report a Problem</a>
-        <a href="about.html">About Us</a>
-    </div>
+    <!-- Navigation bar (Bootstrap collapsing navbar) -->
+    <nav class="navbar navbar-expand-md my-navbar" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">&#128062; Campus Paws</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dogs.html">Our Dogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="report.html">Report a Problem</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-    <div class="container">
+    <main class="container main-box">
 
-        <h2>Welcome!</h2>
-        <p>
-            There are many dogs and animals living in our campus. Most of the time
-            nobody notices them. Some of them are hurt, sick or hungry and we walk past
-            without seeing. <b>Campus Paws</b> is a small website made by students so that
-            everyone can see the campus animals and report when something is wrong.
-        </p>
+        <section>
+            <h2>Welcome!</h2>
+            <p class="lead">
+                There are many dogs living in our campus. Most of the time nobody notices them.
+                Some of them are hurt, sick or hungry and we walk past without seeing.
+                <strong>Campus Paws</strong> is a small website made by students so that
+                everyone can see the campus dogs and report when something is wrong.
+            </p>
+        </section>
 
-        <h2>What can you do here?</h2>
-        <ul>
-            <li>See all the dogs that live in the campus with their name, age, gender and location.</li>
-            <li>Upload a photo if you see a dog that is injured, sick or in trouble.</li>
-            <li>Write what the problem is so that volunteers can help.</li>
-        </ul>
+        <!-- Bootstrap carousel with our dog photos (no autoplay, has controls) -->
+        <section>
+            <h2>Meet Some of Our Dogs</h2>
+            <div id="dogSlides" class="carousel slide">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#dogSlides" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#dogSlides" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#dogSlides" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="images/dog1.jpg" class="d-block w-100" alt="Dog 1 near Cafe Mingos">
+                        <div class="carousel-caption">
+                            <h5>Cafe Mingos</h5>
+                            <p>Always waiting for snacks near the cafe.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/dog3.jpg" class="d-block w-100" alt="Dog 3 at the Grand Stairs">
+                        <div class="carousel-caption">
+                            <h5>Grand Stairs</h5>
+                            <p>Likes to sleep on the stairs in the afternoon.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/dog7.jpg" class="d-block w-100" alt="Dog 7 near B Block">
+                        <div class="carousel-caption">
+                            <h5>B Block</h5>
+                            <p>Guards B Block every day.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#dogSlides" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#dogSlides" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
 
-        <h2>Quick Stats</h2>
-        <table class="stats-table">
-            <tr>
-                <th>Dogs Listed</th>
-                <th>Reports Submitted</th>
-            </tr>
-            <tr>
-                <td id="dogCount">0</td>
-                <td id="reportCount">0</td>
-            </tr>
-        </table>
+        <section>
+            <h2>What can you do here?</h2>
+            <ul>
+                <li>See all the dogs that live in the campus with their location, gender and status.</li>
+                <li>Upload a photo if you see a dog that is <mark>injured, sick or in trouble</mark>.</li>
+                <li>Write what the problem is so that volunteers can help.</li>
+            </ul>
+        </section>
 
-        <br>
-        <center>
-            <a href="report.html"><button class="big-button">Report a Problem Now</button></a>
-        </center>
+        <section>
+            <h2>Quick Stats</h2>
+            <table class="my-table">
+                <caption>Updated every time you open this page</caption>
+                <thead>
+                    <tr>
+                        <th>Dogs Listed</th>
+                        <th>Reports Submitted</th>
+                        <th>Dogs Needing Care</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="dogCount" class="big-number">0</td>
+                        <td id="reportCount" class="big-number">0</td>
+                        <td id="careCount" class="big-number">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
 
-    </div>
+        <div class="text-center mt-4">
+            <a href="report.html" class="btn btn-paw btn-lg">Report a Problem Now</a>
+            <a href="dogs.html" class="btn btn-outline-secondary btn-lg">See All Dogs</a>
+        </div>
 
-    <div class="footer">
-        <p>&copy; 2026 Campus Paws | Made with &hearts; by students</p>
-    </div>
+    </main>
 
-    <script src="script.js?v=4"></script>
+    <footer class="site-footer">
+        <p class="mb-0">&copy; 2026 Campus Paws | Made with &hearts; by students of RV University</p>
+    </footer>
+
+    <!-- Bootstrap JS (for the navbar and carousel) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Our own JavaScript -->
+    <script src="script.js?v=5"></script>
 </body>
 </html>

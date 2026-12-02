@@ -1,34 +1,33 @@
 // =============================================
 //  Campus Paws - script.js
-//  JavaScript for all the pages
+//  One JavaScript file for all four pages.
+//  Each part first checks if its element is on
+//  the page, so the same file works everywhere.
 // =============================================
 
-// ----- List of campus dogs -----
-// (The dog photos are in the "images" folder)
+// small helper to save typing document.getElementById
+const $ = id => document.getElementById(id);
+
+
+// ----- List of campus dogs (an array of objects) -----
 // Names are not given yet, so every dog is "Unnamed" for now
-var dogs = [
-    { id: "Dog 1", name: "Unnamed", age: "Unknown", gender: "Female", location: "Cafe Mingos",      status: "Healthy", photo: "images/dog1.jpg" },
-    { id: "Dog 2", name: "Unnamed", age: "Unknown", gender: "Female", location: "Cafe Mingos",      status: "Healthy", photo: "images/dog2.jpg" },
-    { id: "Dog 3", name: "Unnamed", age: "Unknown", gender: "Female", location: "Grand Stairs",     status: "Healthy", photo: "images/dog3.jpg" },
-    { id: "Dog 4", name: "Unnamed", age: "Unknown", gender: "Female", location: "Grand Stairs",     status: "Healthy", photo: "images/dog4.jpg" },
-    { id: "Dog 5", name: "Unnamed", age: "Unknown", gender: "Male", location: "Library MM Foods", status: "Healthy", photo: "images/dog5.jpg" },
-    { id: "Dog 6", name: "Unnamed", age: "Unknown", gender: "Male", location: "Big Mingos",       status: "Healthy", photo: "images/dog6.jpg" },
-    { id: "Dog 7", name: "Unnamed", age: "Unknown", gender: "Male", location: "B Block",          status: "Healthy", photo: "images/dog7.jpg" }
+const dogs = [
+    { id: "Dog 1", name: "Unnamed", gender: "Female", location: "Cafe Mingos",      photo: "images/dog1.jpg" },
+    { id: "Dog 2", name: "Unnamed", gender: "Female", location: "Cafe Mingos",      photo: "images/dog2.jpg" },
+    { id: "Dog 3", name: "Unnamed", gender: "Female", location: "Grand Stairs",     photo: "images/dog3.jpg" },
+    { id: "Dog 4", name: "Unnamed", gender: "Female", location: "Grand Stairs",     photo: "images/dog4.jpg" },
+    { id: "Dog 5", name: "Unnamed", gender: "Male",   location: "Library MM Foods", photo: "images/dog5.jpg" },
+    { id: "Dog 6", name: "Unnamed", gender: "Male",   location: "Big Mingos",       photo: "images/dog6.jpg" },
+    { id: "Dog 7", name: "Unnamed", gender: "Male",   location: "B Block",          photo: "images/dog7.jpg" }
 ];
 
-// Picture to show if the dog photo is not there yet
-var noPhoto = "data:image/svg+xml," + encodeURIComponent(
-    "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='180'>" +
-    "<rect width='100%' height='100%' fill='#dddddd'/>" +
-    "<text x='50%' y='50%' font-family='Arial' font-size='16' fill='#777777' text-anchor='middle'>Photo coming soon</text>" +
-    "</svg>"
-);
 
-
-// ----- Functions to save and load reports (localStorage) -----
+// ----- Saving and loading reports -----
+// localStorage keeps the reports in the browser even after the page is closed.
+// It can only store text, so JSON turns the array into text and back.
 function getReports() {
-    var data = localStorage.getItem("campusPawsReports");
-    if (data == null) {
+    const data = localStorage.getItem("campusPawsReports");
+    if (data === null) {
         return [];
     }
     return JSON.parse(data);
@@ -38,293 +37,310 @@ function saveReports(reports) {
     localStorage.setItem("campusPawsReports", JSON.stringify(reports));
 }
 
-
-// =============================================
-//  HOME PAGE
-// =============================================
-var dogCount = document.getElementById("dogCount");
-if (dogCount != null) {
-    dogCount.innerHTML = dogs.length;
-    document.getElementById("reportCount").innerHTML = getReports().length;
+// a dog "Needs Care" if at least one report is about it
+function getStatus(dog) {
+    const reportedDogs = getReports().map(r => r.dog);
+    return reportedDogs.includes(dog.id) ? "Needs Care" : "Healthy";
 }
 
 
 // =============================================
-//  DOGS PAGE
+//  HOME PAGE - quick stats
 // =============================================
-var dogList = document.getElementById("dogList");
+if ($("dogCount") !== null) {
+    const needCare = dogs.filter(dog => getStatus(dog) === "Needs Care");
 
-if (dogList != null) {
-    var searchBox = document.getElementById("searchBox");
-    var locationFilter = document.getElementById("locationFilter");
-    var genderFilter = document.getElementById("genderFilter");
+    $("dogCount").textContent = dogs.length;
+    $("reportCount").textContent = getReports().length;
+    $("careCount").textContent = needCare.length;
+}
 
-    // fill the location dropdown (without repeating)
-    var locations = [];
-    for (var i = 0; i < dogs.length; i++) {
-        if (locations.indexOf(dogs[i].location) == -1) {
-            locations.push(dogs[i].location);
+
+// =============================================
+//  DOGS PAGE - cards and filters
+// =============================================
+if ($("dogList") !== null) {
+    const locationFilter = $("locationFilter");
+    const genderFilter = $("genderFilter");
+    const statusFilter = $("statusFilter");
+
+    // fill the location dropdown without repeating a place
+    const locations = [];
+    for (const dog of dogs) {
+        if (!locations.includes(dog.location)) {
+            locations.push(dog.location);
         }
     }
     locations.sort();
-    for (var i = 0; i < locations.length; i++) {
-        var option = document.createElement("option");
-        option.value = locations[i];
-        option.innerHTML = locations[i];
+
+    locations.forEach(place => {
+        const option = document.createElement("option");
+        option.value = place;
+        option.textContent = place;
         locationFilter.appendChild(option);
-    }
+    });
 
-    // show the dogs on the page
+    // show the dogs that match all three filters
     function showDogs() {
-        var searchText = searchBox.value.toLowerCase();
-        var selectedLocation = locationFilter.value;
-        var selectedGender = genderFilter.value;
+        const place = locationFilter.value;
+        const gender = genderFilter.value;
+        const status = statusFilter.value;
 
-        dogList.innerHTML = "";
-        var count = 0;
+        const matching = dogs.filter(dog =>
+            (place === "All" || dog.location === place) &&
+            (gender === "All" || dog.gender === gender) &&
+            (status === "All" || getStatus(dog) === status)
+        );
 
-        for (var i = 0; i < dogs.length; i++) {
-            var dog = dogs[i];
+        $("dogList").innerHTML = "";
 
-            // check filters (search looks at the name and the location)
-            var searchIn = (dog.name + " " + dog.location).toLowerCase();
-            if (searchIn.indexOf(searchText) == -1) continue;
-            if (selectedLocation != "All" && dog.location != selectedLocation) continue;
-            if (selectedGender != "All" && dog.gender != selectedGender) continue;
+        for (const dog of matching) {
+            const { id, name, gender, location, photo } = dog;   // destructuring
+            const dogStatus = getStatus(dog);
+            const badge = dogStatus === "Healthy" ? "bg-success" : "bg-danger";
 
-            var statusClass = "healthy";
-            if (dog.status == "Needs Care") {
-                statusClass = "needs-care";
-            }
-
-            var card = document.createElement("div");
-            card.className = "dog-card";
-            card.innerHTML =
-                "<img src='" + dog.photo + "' alt='" + dog.name + "' onerror=\"this.onerror=null; this.src=noPhoto;\">" +
-                "<h3>" + dog.name + " <small>(" + dog.id + ")</small></h3>" +
-                "<p><b>Location:</b> " + dog.location + "</p>" +
-                "<p><b>Age:</b> " + dog.age + "</p>" +
-                "<p><b>Gender:</b> " + dog.gender + "</p>" +
-                "<p><b>Status:</b> <span class='status " + statusClass + "'>" + dog.status + "</span></p>" +
-                "<button onclick=\"reportDog('" + dog.id + "')\">Report Problem</button>";
-
-            dogList.appendChild(card);
-            count++;
+            // one Bootstrap column: 1 card per row on phones, 2 on tablets, 3 on laptops
+            const col = document.createElement("div");
+            col.setAttribute("class", "col-12 col-md-6 col-lg-4");
+            col.innerHTML = `
+                <div class="card dog-card h-100">
+                    <img src="${photo}" class="card-img-top" alt="${id} at ${location}">
+                    <div class="card-body">
+                        <h5 class="card-title">${name} <small>(${id})</small></h5>
+                        <p class="card-text mb-1"><b>Location:</b> ${location}</p>
+                        <p class="card-text mb-1"><b>Gender:</b> ${gender}</p>
+                        <p class="card-text"><b>Status:</b> <span class="badge ${badge}">${dogStatus}</span></p>
+                        <a href="report.html" class="btn btn-paw btn-sm">Report Problem</a>
+                    </div>
+                </div>`;
+            $("dogList").appendChild(col);
         }
 
-        document.getElementById("resultText").innerHTML = "Showing " + count + " of " + dogs.length + " dogs";
+        $("resultText").textContent = `Showing ${matching.length} of ${dogs.length} dogs`;
 
-        if (count == 0) {
-            dogList.innerHTML = "<p>No dogs found. Try a different search.</p>";
+        if (matching.length === 0) {
+            $("dogList").innerHTML = "<p>No dogs found. Try a different filter.</p>";
         }
     }
 
-    // run showDogs whenever user types or changes a filter
-    searchBox.addEventListener("keyup", showDogs);
+    // run showDogs again whenever a filter changes
     locationFilter.addEventListener("change", showDogs);
     genderFilter.addEventListener("change", showDogs);
+    statusFilter.addEventListener("change", showDogs);
 
     showDogs();
 }
 
-// "Report Problem" button on a dog card -> go to report page with that dog selected
-function reportDog(id) {
-    window.location.href = "report.html?dog=" + encodeURIComponent(id);
-}
-
 
 // =============================================
-//  REPORT PAGE
+//  REPORT PAGE - form, photo and report list
 // =============================================
-var reportForm = document.getElementById("reportForm");
+if ($("reportForm") !== null) {
+    const form = $("reportForm");
+    const dogSelect = $("dogName");
+    const description = $("description");
+    let photoData = "";
 
-if (reportForm != null) {
-    var dogSelect = document.getElementById("dogName");
-    var photoInput = document.getElementById("photo");
-    var preview = document.getElementById("preview");
-    var description = document.getElementById("description");
-    var charCount = document.getElementById("charCount");
-    var formMessage = document.getElementById("formMessage");
-    var photoData = "";
-
-    // fill dog name dropdown
-    for (var i = 0; i < dogs.length; i++) {
-        var opt = document.createElement("option");
-        opt.value = dogs[i].id;
-        opt.innerHTML = dogs[i].id + " (" + dogs[i].location + ")";
-        dogSelect.appendChild(opt);
-    }
-
-    // if we came from the dogs page, select that dog and fill its location
-    var params = new URLSearchParams(window.location.search);
-    var dogFromUrl = params.get("dog");
-    if (dogFromUrl != null) {
-        dogSelect.value = dogFromUrl;
-        fillLocation();
+    // fill the "Which Dog" dropdown from the dogs array
+    for (const dog of dogs) {
+        const option = document.createElement("option");
+        option.value = dog.id;
+        option.textContent = `${dog.id} (${dog.location})`;
+        dogSelect.appendChild(option);
     }
 
     // when a dog is chosen, put its usual location in the box
-    function fillLocation() {
-        for (var i = 0; i < dogs.length; i++) {
-            if (dogs[i].id == dogSelect.value) {
-                document.getElementById("location").value = dogs[i].location;
-            }
+    dogSelect.addEventListener("change", () => {
+        const chosen = dogs.find(dog => dog.id === dogSelect.value);
+        if (chosen !== undefined) {
+            $("location").value = chosen.location;
         }
-    }
-    dogSelect.addEventListener("change", fillLocation);
-
-    // character counter for the description
-    description.addEventListener("input", function () {
-        var length = description.value.length;
-        if (length > 300) {
-            description.value = description.value.substring(0, 300);
-            length = 300;
-        }
-        charCount.innerHTML = length + " / 300 characters";
     });
 
-    // show photo preview when a file is chosen
-    photoInput.addEventListener("change", function () {
-        var file = photoInput.files[0];
+    // live character counter (maxlength="300" in the HTML stops extra typing)
+    description.addEventListener("input", () => {
+        $("charCount").textContent = `${description.value.length} / 300 characters`;
+    });
+
+    // ---- photo preview ----
+    // FileReader reads the chosen photo, and a canvas makes it smaller
+    // so that it fits in localStorage.
+    $("photo").addEventListener("change", () => {
+        const file = $("photo").files[0];
         if (!file) {
-            preview.style.display = "none";
-            photoData = "";
+            clearPhoto();
             return;
         }
 
-        var reader = new FileReader();
-        reader.onload = function (e) {
-            // make the photo smaller so it fits in localStorage
-            var img = new Image();
-            img.onload = function () {
-                var canvas = document.createElement("canvas");
-                var maxWidth = 400;
-                var scale = Math.min(1, maxWidth / img.width);
+        const reader = new FileReader();
+        reader.onload = event => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement("canvas");
+                const scale = Math.min(1, 400 / img.width);
                 canvas.width = img.width * scale;
                 canvas.height = img.height * scale;
                 canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
                 photoData = canvas.toDataURL("image/jpeg", 0.7);
-                preview.src = photoData;
-                preview.style.display = "block";
+
+                $("preview").setAttribute("src", photoData);
+                $("preview").style.display = "block";
             };
-            img.src = e.target.result;
+            img.src = event.target.result;
         };
         reader.readAsDataURL(file);
     });
 
-    // when the form is submitted
-    reportForm.addEventListener("submit", function (event) {
-        event.preventDefault(); // stop page from reloading
-
-        var reporter = document.getElementById("reporterName").value.trim();
-        var location = document.getElementById("location").value.trim();
-        var problem = document.getElementById("problemType").value;
-        var desc = description.value.trim();
-
-        // form validation
-        if (reporter == "") {
-            showMessage("Please enter your name.", "error");
-            return;
-        }
-        if (location == "") {
-            showMessage("Please enter the location.", "error");
-            return;
-        }
-        if (problem == "") {
-            showMessage("Please select the type of problem.", "error");
-            return;
-        }
-        if (photoData == "") {
-            showMessage("Please upload a photo of the dog.", "error");
-            return;
-        }
-        if (desc.length < 10) {
-            showMessage("Please describe the problem (at least 10 characters).", "error");
-            return;
-        }
-
-        var newReport = {
-            reporter: reporter,
-            dog: dogSelect.value,
-            location: location,
-            problem: problem,
-            description: desc,
-            photo: photoData,
-            date: new Date().toLocaleString()
-        };
-
-        var reports = getReports();
-        reports.unshift(newReport); // newest first
-
-        try {
-            saveReports(reports);
-        } catch (err) {
-            showMessage("Could not save the report. Storage is full, try deleting old reports.", "error");
-            return;
-        }
-
-        showMessage("Thank you! Your report has been submitted.", "success");
-        reportForm.reset();
-        preview.style.display = "none";
+    function clearPhoto() {
         photoData = "";
-        charCount.innerHTML = "0 / 300 characters";
-        showReports();
-    });
+        $("preview").style.display = "none";
+    }
 
-    // clear button also hides the preview
-    reportForm.addEventListener("reset", function () {
-        preview.style.display = "none";
-        photoData = "";
-        charCount.innerHTML = "0 / 300 characters";
-    });
-
+    // show a Bootstrap alert under the form
     function showMessage(text, type) {
-        formMessage.innerHTML = text;
-        formMessage.className = type;
+        $("formMessage").setAttribute("class", `alert alert-${type} mt-3`);
+        $("formMessage").textContent = text;
     }
 
-    // show all saved reports
+    // ---- form submit ----
+    form.addEventListener("submit", event => {
+        event.preventDefault();   // stop the page from reloading
+
+        const reporter = $("reporterName").value.trim();
+        const location = $("location").value.trim();
+        const problem = $("problemType").value;
+        const urgency = document.querySelector("input[name='urgency']:checked").value;
+        const desc = description.value.trim();
+
+        // form validation - the first rule that fails shows its message
+        if (reporter.length < 3) {
+            showMessage("Please enter your name (at least 3 letters).", "danger");
+        } else if (location === "") {
+            showMessage("Please enter the location.", "danger");
+        } else if (problem === "") {
+            showMessage("Please select the type of problem.", "danger");
+        } else if (photoData === "") {
+            showMessage("Please upload a photo of the dog.", "danger");
+        } else if (desc.length < 10) {
+            showMessage("Please describe the problem (at least 10 characters).", "danger");
+        } else {
+            const newReport = {
+                reporter: reporter,
+                dog: dogSelect.value,
+                location: location,
+                problem: problem,
+                urgency: urgency,
+                description: desc,
+                photo: photoData
+            };
+
+            const reports = getReports();
+            reports.unshift(newReport);   // newest report first
+            saveReports(reports);
+
+            form.reset();   // this also runs the "reset" listener below
+            showMessage("Thank you! Your report has been submitted.", "success");
+            showReports();
+        }
+    });
+
+    // the Clear button also hides the photo and the message
+    form.addEventListener("reset", () => {
+        clearPhoto();
+        $("charCount").textContent = "0 / 300 characters";
+        $("formMessage").setAttribute("class", "");
+        $("formMessage").textContent = "";
+    });
+
+    // colour of the urgency badge
+    function urgencyColour(urgency) {
+        switch (urgency) {
+            case "High":
+                return "bg-danger";
+            case "Medium":
+                return "bg-warning text-dark";
+            default:
+                return "bg-secondary";
+        }
+    }
+
+    // makes one line like "Problem: Injured" - textContent is used so
+    // that anything the user typed is shown as plain text, never as HTML
+    function makeLine(label, value) {
+        const p = document.createElement("p");
+        p.setAttribute("class", "card-text mb-1");
+        const b = document.createElement("b");
+        b.textContent = label + ": ";
+        const span = document.createElement("span");
+        span.textContent = value;
+        p.appendChild(b);
+        p.appendChild(span);
+        return p;
+    }
+
+    // ---- show all saved reports as Bootstrap cards ----
     function showReports() {
-        var reports = getReports();
-        var reportList = document.getElementById("reportList");
+        const reports = getReports();
+        const list = $("reportList");
+        list.innerHTML = "";
 
-        if (reports.length == 0) {
-            reportList.innerHTML = "<p>No reports yet.</p>";
-            return;
-        }
+        $("reportTotal").textContent = reports.length === 0
+            ? "No reports yet."
+            : `${reports.length} report(s) so far.`;
 
-        reportList.innerHTML = "";
-        for (var i = 0; i < reports.length; i++) {
-            var r = reports[i];
-            var div = document.createElement("div");
-            div.className = "report-item";
-            div.innerHTML =
-                "<img src='" + r.photo + "' alt='Report photo'>" +
-                "<p><b>Dog:</b> " + escapeHtml(r.dog) + "</p>" +
-                "<p><b>Problem:</b> " + escapeHtml(r.problem) + "</p>" +
-                "<p><b>Location:</b> " + escapeHtml(r.location) + "</p>" +
-                "<p><b>Description:</b> " + escapeHtml(r.description) + "</p>" +
-                "<p><small>Reported by " + escapeHtml(r.reporter) + " on " + r.date + "</small></p>" +
-                "<button class='delete-btn' onclick='deleteReport(" + i + ")'>Delete</button>";
-            reportList.appendChild(div);
-        }
+        reports.forEach((r, index) => {
+            const col = document.createElement("div");
+            col.setAttribute("class", "col-12 col-md-6 col-lg-4");
+
+            const card = document.createElement("div");
+            card.setAttribute("class", "card report-card h-100");
+
+            const img = document.createElement("img");
+            img.setAttribute("src", r.photo);
+            img.setAttribute("class", "card-img-top");
+            img.setAttribute("alt", "Photo of the reported dog");
+
+            const body = document.createElement("div");
+            body.setAttribute("class", "card-body");
+
+            const badge = document.createElement("span");
+            badge.setAttribute("class", `badge ${urgencyColour(r.urgency)} mb-2`);
+            badge.textContent = `${r.urgency} urgency`;
+
+            const by = document.createElement("p");
+            by.setAttribute("class", "card-text text-muted");
+            by.textContent = `Reported by ${r.reporter}`;
+
+            const del = document.createElement("button");
+            del.setAttribute("class", "btn btn-danger btn-sm");
+            del.textContent = "Delete";
+            del.value = index;   // remember which report this button deletes
+
+            body.appendChild(badge);
+            body.appendChild(makeLine("Dog", r.dog));
+            body.appendChild(makeLine("Problem", r.problem));
+            body.appendChild(makeLine("Location", r.location));
+            body.appendChild(makeLine("Description", r.description));
+            body.appendChild(by);
+            body.appendChild(del);
+
+            card.appendChild(img);
+            card.appendChild(body);
+            col.appendChild(card);
+            list.appendChild(col);
+        });
     }
+
+    // event delegation: one listener on the list handles every Delete button
+    $("reportList").addEventListener("click", event => {
+        if (event.target.tagName === "BUTTON") {
+            const index = Number(event.target.value);
+            const reports = getReports();
+            reports.splice(index, 1);   // remove that one report
+            saveReports(reports);
+            showReports();
+        }
+    });
 
     showReports();
-}
-
-function deleteReport(index) {
-    if (confirm("Are you sure you want to delete this report?")) {
-        var reports = getReports();
-        reports.splice(index, 1);
-        saveReports(reports);
-        location.reload();
-    }
-}
-
-// stops people from typing HTML code into the form
-function escapeHtml(text) {
-    var div = document.createElement("div");
-    div.innerText = text;
-    return div.innerHTML;
 }

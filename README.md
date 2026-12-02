@@ -1,7 +1,13 @@
 # Campus Paws
 
-CIE-3 Web Technology project: a website to list the dogs on our campus and let anyone report a dog that is hurt, sick or in trouble, with a photo and a description.
+CS1309 Web Technology mini project: a website to list the dogs on our campus and let anyone report a dog that is hurt, sick or in trouble, with a photo and a description.
 
-Built with HTML, CSS and JavaScript.
+Built with HTML5, CSS3, Bootstrap 5 and JavaScript.
 
-Open `index.html` in a browser to run it.
+## Pages
+- `index.html` - home page with a photo carousel and quick stats
+- `dogs.html` - all campus dogs as cards, with location / gender / status filters
+- `report.html` - report form with photo upload, validation and the list of reports
+- `about.html` - about the project and the team
+
+Open `index.html` in a browser to run it (internet is needed for the Bootstrap CDN).
